@@ -30,7 +30,7 @@ Then open http://localhost:3000.
 ## Updating content
 
 Profile details, projects, experience, recognition and education live in `lib/data.ts`.
-Adding an entry to `PROJECTS` also creates its case study page at `/projects/<slug>` and its sitemap entry.
+Adding an entry to `PROJECTS` also creates its case study page at `/projects/<slug>` and its sitemap entry. The home page card uses the entry's `card` field, with its image in `public/projects/`.
 
 ## Configuration
 

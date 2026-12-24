@@ -62,10 +62,16 @@ export type Project = {
   description: string;
   status: "Live" | "In Development" | "Completed";
   context: string;
-  /** Card width on the home page. Defaults to half a row. */
-  size?: "featured" | "wide" | "compact";
+  /** Short version for the home page. `background` fills the space around the image. */
+  card: {
+    title: string;
+    summary: string;
+    tags: string[];
+    image: string;
+    imageAlt: string;
+    background: string;
+  };
   tags: string[];
-  highlights: string[];
   problem: string;
   role: string;
   decisions: string[];
@@ -77,16 +83,19 @@ export const PROJECTS: Project[] = [
   {
     title: "AI Examination Moderation Platform",
     slug: "simad-ai-exam-moderation",
+    card: {
+      title: "Exam Moderation",
+      summary: "AI gathers the evidence, code checks it against the source, and the committee makes every decision.",
+      tags: ["LLM", "Document AI", "NestJS"],
+      image: "/projects/simad-ai-exam-moderation.svg",
+      imageAlt: "Illustration: a document line matched to its source and approved",
+      background: "#263258",
+    },
     context: "SIMAD University",
     description:
       "Helps SIMAD University's exam moderation committee review exam papers. AI gathers the evidence, code checks it against the source, and the committee makes every decision.",
     status: "Live",
-    size: "featured",
     tags: ["LLM", "Document AI", "NestJS", "Next.js", "PostgreSQL"],
-    highlights: [
-      "Every quote the AI cites is matched against the original document before a reviewer sees it.",
-      "Findings without verified evidence are downgraded automatically, never shown as fact.",
-    ],
     problem:
       "Reviewing exam papers for quality takes careful reading against many criteria. AI can speed that up, but a model that invents a quote or quietly makes an academic decision would be worse than no AI at all.",
     role: "Led architecture and development, from the moderation workflow to the AI evidence pipeline and the committee's workspace.",
@@ -109,15 +118,19 @@ export const PROJECTS: Project[] = [
   {
     title: "MissionCare",
     slug: "missioncare",
+    card: {
+      title: "MissionCare",
+      summary: "Runs humanitarian health programs in the field, even where there is no signal.",
+      tags: ["Offline", "Multi-tenant", "NestJS"],
+      image: "/projects/missioncare.svg",
+      imageAlt: "Illustration: a phone sending saved registrations to three separate country spaces",
+      background: "#ece7da",
+    },
     context: "DirectAid Somalia",
     description:
-      "Plans and runs humanitarian health programs in the field, from registration to follow-up. Live in Somalia and built for multi-country rollout.",
+      "Plans and runs humanitarian health programs in the field, from registration to follow-up. Live in Somalia and built for multi-country rollout, with five health programs in English, Arabic and French.",
     status: "Live",
     tags: ["NestJS", "Next.js", "PostgreSQL", "Offline", "Multi-tenant"],
-    highlights: [
-      "Five health programs on one platform, in English, Arabic and French.",
-      "Field teams can register people without a signal; records sync once they reconnect.",
-    ],
     problem:
       "Health teams work across regions where the connection comes and goes, in more than one language, on programs with very different steps. Paper and separate tools make it hard to see what is happening, or to expand to another country.",
     role: "Software Engineer on contract, leading the move from a single-country application to a multi-country platform.",
@@ -140,15 +153,19 @@ export const PROJECTS: Project[] = [
   {
     title: "Staff Performance Appraisal",
     slug: "simad-staff-appraisal",
+    card: {
+      title: "Staff Appraisal",
+      summary: "One appraisal system for 700+ staff on three campuses, on web and mobile.",
+      tags: ["React Native", "Geofencing", "NestJS"],
+      image: "/projects/simad-staff-appraisal.svg",
+      imageAlt: "Illustration: a phone entering a campus boundary, beside a review sheet",
+      background: "#dde4f1",
+    },
     context: "SIMAD University",
     description:
       "One appraisal system for 700+ SIMAD University staff across three campuses, linking attendance, evidence of work and formal reviews on web and mobile.",
     status: "Live",
     tags: ["NestJS", "Next.js", "React Native", "PostgreSQL", "Geofencing"],
-    highlights: [
-      "Attendance is recorded automatically when staff arrive on or leave campus.",
-      "Reviews draw on recorded evidence and a framework that matches each person's role.",
-    ],
     problem:
       "Paper sign-in sheets and manual HR steps give no reliable picture of attendance or contribution. Lecturers, administrators and support staff also cannot be judged fairly against the same form.",
     role: "Led architecture and development across the backend, web dashboard and mobile app.",
@@ -171,17 +188,19 @@ export const PROJECTS: Project[] = [
   {
     title: "Dersify",
     slug: "dersify",
+    card: {
+      title: "Dersify",
+      summary: "English learning with live classes and an AI speaking coach.",
+      tags: ["Speech AI", "LLM", "Next.js"],
+      image: "/projects/dersify.svg",
+      imageAlt: "Illustration: a spoken conversation beside four separate skill bars",
+      background: "#f6ded8",
+    },
     context: "Education technology",
     description:
       "An English learning platform for universities and language institutes. It connects lessons, live classes and AI speaking practice, and shows progress skill by skill.",
     status: "In Development",
-    size: "wide",
     tags: ["LLM", "Speech AI", "NestJS", "Next.js", "PostgreSQL"],
-    highlights: [
-      "Students hold spoken conversations with an AI coach that corrects, explains and carries on.",
-      "AI drafts the lessons, and nothing reaches students until a different person approves it.",
-      "Instructors run live classes, coursework and the gradebook in the same place.",
-    ],
     problem:
       "Language programs often split teaching across a textbook, a classroom and unrelated apps. Teachers cannot see what students practised, and students get one overall grade instead of knowing which skill to work on.",
     role: "Leading product design, architecture and development.",
@@ -205,12 +224,18 @@ export const PROJECTS: Project[] = [
   {
     title: "UniMind",
     slug: "unimind",
+    card: {
+      title: "UniMind",
+      summary: "Turns lecture files into answers, quizzes and mind maps.",
+      tags: ["RAG", "FastAPI", "PGVector"],
+      image: "/projects/unimind.svg",
+      imageAlt: "Illustration: a lecture file branching into a mind map",
+      background: "#e8e7e2",
+    },
     context: "AI learning",
     description: "Turns lecture documents into grounded answers, summaries, quizzes and mind maps.",
     status: "Completed",
-    size: "compact",
     tags: ["RAG", "FastAPI", "PGVector"],
-    highlights: [],
     problem:
       "Students have long lecture files and little help studying from them. A general chatbot can answer their questions, but not always from what their lecturer actually taught.",
     role: "Co-developed in a team of three.",
@@ -231,7 +256,7 @@ export const PROJECTS: Project[] = [
 
 export const PROJECTS_NOTE = {
   value: "35+",
-  text: "projects delivered or in progress across education, healthcare, construction and business. These five show the work best.",
+  text: "projects delivered or in progress across education, healthcare, construction and business.",
 };
 
 export type ExperienceEntry = {
