@@ -261,6 +261,12 @@ export const PROJECTS_NOTE = {
   text: "projects delivered or in progress across education, healthcare, construction and business.",
 };
 
+export type Logo = {
+  src: string;
+  /** "fill" for icons with their own background, "wide" for wordmarks. */
+  fit?: "fill" | "wide";
+};
+
 export type ExperienceEntry = {
   role: string;
   company: string;
@@ -271,7 +277,7 @@ export type ExperienceEntry = {
   /** Slugs from PROJECTS, shown as links. */
   projects?: string[];
   /** Initials are shown until a logo is added to `public/logos/`. */
-  logo?: { src: string; fill?: boolean };
+  logo?: Logo;
   initials: string;
 };
 
@@ -282,7 +288,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: "Sep 2026 – Present",
     summary:
       "Leading technology direction, architecture and delivery for business clients in construction, engineering and retail.",
-    logo: { src: "/logos/techpoint.svg", fill: true },
+    logo: { src: "/logos/techpoint.svg", fit: "fill" },
     initials: "TP",
   },
   {
@@ -343,15 +349,41 @@ export const RECOGNITION: RecognitionEntry[] = [
   },
 ];
 
+type Certification = {
+  name: string;
+  issuer: string;
+  logo?: Logo;
+  initials: string;
+};
+
+const CERTIFICATIONS: Certification[] = [
+  {
+    name: "Certified AI Program Manager (CAIPM)",
+    issuer: "EC-Council",
+    logo: { src: "/logos/ec-council.png", fit: "wide" },
+    initials: "EC",
+  },
+  {
+    name: "AI Engineering Specialization",
+    issuer: "Coursera",
+    logo: { src: "/logos/coursera.svg" },
+    initials: "C",
+  },
+  {
+    name: "Full-Stack Development Specialization",
+    issuer: "Coursera",
+    logo: { src: "/logos/coursera.svg" },
+    initials: "C",
+  },
+];
+
 export const EDUCATION = {
   degree: "Bachelor of Computer Science",
   university: "SIMAD University",
-  period: "2024 — 2028",
-  expected: "2028",
+  logo: { src: "/logos/simad.png" },
+  initials: "SU",
+  period: "2024 – 2028",
   gpa: "3.67 / 4.00",
   level: "Year 3",
-  certifications: [
-    { name: "Certified AI Program Manager (CAIPM)", issuer: "EC-Council" },
-    { name: "Full-Stack Development Specialization", issuer: "Coursera" },
-  ],
+  certifications: CERTIFICATIONS,
 };

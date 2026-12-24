@@ -552,56 +552,47 @@ body {
 .pcard-tag { padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 500; font-family: var(--font-mono, monospace); }
 
 /* ─── Education ──────────────────────────────────────────────── */
-.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
 
-.edu-main-card {
-  background: var(--black);
-  color: var(--white);
-  border-radius: 18px;
-  padding: 40px 34px;
-  display: flex;
-  flex-direction: column;
-}
-.edu-degree {
+.edu-degree .logo-tile { width: 72px; border-radius: 16px; margin-bottom: 24px; }
+.edu-degree-name, .edu-cert-name, .edu-facts dd {
   font-family: var(--font-heading, "Space Grotesk", ui-sans-serif, system-ui, sans-serif);
   font-weight: 700;
-  font-size: 26px;
-  line-height: 1.2;
-  margin-bottom: 14px;
-  letter-spacing: -0.01em;
-  overflow-wrap: break-word;
 }
-.edu-uni    { font-size: 15px; color: rgba(255,255,255,0.65); font-weight: 500; }
-.edu-date   { font-size: 11px; color: rgba(255,255,255,0.6); font-family: var(--font-mono, monospace); letter-spacing: 0.06em; margin-top: 6px; }
+.edu-degree-name { font-size: 26px; line-height: 1.3; text-wrap: balance; }
+.edu-university  { font-size: 16px; font-weight: 500; line-height: 1.5; }
+.edu-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 26px; }
+.edu-facts dt { font-size: 14.5px; line-height: 1.5; color: var(--text-3); }
+.edu-facts dd { font-size: 19px; line-height: 1.4; white-space: nowrap; }
 
-.edu-meta-grid { display: flex; gap: 28px; margin-top: 26px; flex-wrap: wrap; }
-.edu-meta-item { display: flex; flex-direction: column; }
+.edu-certs-title { font-size: 15.5px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; }
+.edu-certs { border-bottom: 1px solid var(--border); }
+.edu-cert { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); }
+.edu-cert .logo-tile { flex: none; width: 52px; }
+.edu-cert-name { font-size: 18px; line-height: 1.3; text-wrap: balance; }
+.edu-cert-issuer { font-size: 15px; line-height: 1.5; color: var(--text-2); }
 
-.edu-rel-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
-  font-family: var(--font-mono, monospace);
-}
-.edu-rel-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.55; margin-top: 6px; }
-
-.edu-courses { display: flex; flex-direction: column; gap: 12px; }
-.edu-course-card {
-  background: var(--sidebar-bg);
+/* ─── Logo tile ──────────────────────────────────────────────── */
+.logo-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px 20px;
-  font-size: 13.5px;
-  color: var(--text-2);
-  line-height: 1.5;
-  font-weight: 500;
-  transition: border-color 0.15s;
+  background: var(--white);
 }
-.edu-course-name { color: var(--text); font-weight: 600; }
-.edu-course-issuer { font-size: 12.5px; }
-.edu-course-card:hover { border-color: var(--black); }
+.logo-tile img { width: 78%; height: 78%; object-fit: contain; }
+.logo-tile.is-fill { border: 0; }
+.logo-tile.is-fill img { width: 100%; height: 100%; }
+.logo-tile.is-initials {
+  background: var(--sidebar-bg);
+  font-family: var(--font-heading, "Space Grotesk", ui-sans-serif, system-ui, sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.logo-tile.is-wide img { width: 86%; }
 
 /* ─── Experience ─────────────────────────────────────────────── */
 .experience-item { display: flex; gap: 28px; }
@@ -615,26 +606,6 @@ body {
   margin-bottom: 10px;
   background: var(--border);
 }
-.experience-logo {
-  width: 100%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--white);
-}
-.experience-logo img { width: 78%; height: 78%; object-fit: contain; }
-.experience-logo.is-fill { border: 0; }
-.experience-logo.is-fill img { width: 100%; height: 100%; }
-.experience-logo.is-initials {
-  background: var(--sidebar-bg);
-  font-family: var(--font-heading, "Space Grotesk", ui-sans-serif, system-ui, sans-serif);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-2);
-}
-
 .experience-body {
   flex: 1;
   min-width: 0;
@@ -833,8 +804,15 @@ body {
 @media (max-width: 600px) {
   .experience-item { gap: 16px; }
   .experience-rail { width: 44px; }
-  .experience-logo { border-radius: 10px; }
-  .experience-logo.is-initials { font-size: 14px; }
+  .logo-tile { border-radius: 10px; }
+  .logo-tile.is-initials { font-size: 14px; }
+  .edu-degree .logo-tile { width: 60px; border-radius: 13px; margin-bottom: 20px; }
+  .edu-degree-name { font-size: 22px; }
+  .edu-facts { column-gap: 24px; margin-top: 20px; }
+  .edu-facts dd { font-size: 17px; }
+  .edu-cert { gap: 14px; }
+  .edu-cert .logo-tile { width: 44px; }
+  .edu-cert-name { font-size: 16.5px; }
   .experience-body { grid-template-columns: 1fr; padding-bottom: 28px; }
   .experience-role { font-size: 18px; }
   .projects-grid { row-gap: 36px; }

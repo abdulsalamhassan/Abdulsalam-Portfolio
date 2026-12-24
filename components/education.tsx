@@ -1,38 +1,44 @@
+import { LogoTile } from "@/components/logo-tile";
 import { Section } from "@/components/section";
 import { EDUCATION } from "@/lib/data";
 
-const META = [
-  { label: "Current Level", value: EDUCATION.level },
+const FACTS = [
+  { label: "Dates", value: EDUCATION.period },
+  { label: "Level", value: EDUCATION.level },
   { label: "GPA", value: EDUCATION.gpa },
-  { label: "Expected", value: EDUCATION.expected },
 ];
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="Education" title="Studying and certified.">
+    <Section id="education" eyebrow="Education" title="Where I learn.">
       <div className="edu-grid">
-        <div className="edu-main-card">
-          <h3 className="edu-degree">{EDUCATION.degree}</h3>
-          <p className="edu-uni">{EDUCATION.university}</p>
-          <p className="edu-date">{EDUCATION.period}</p>
-
-          <div className="edu-meta-grid">
-            {META.map((item) => (
-              <div key={item.label} className="edu-meta-item">
-                <p className="edu-rel-label">{item.label}</p>
-                <p className="edu-rel-text">{item.value}</p>
+        <div className="edu-degree">
+          <LogoTile name={EDUCATION.university} logo={EDUCATION.logo} initials={EDUCATION.initials} />
+          <h3 className="edu-degree-name">{EDUCATION.degree}</h3>
+          <p className="edu-university">{EDUCATION.university}</p>
+          <dl className="edu-facts">
+            {FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        <div className="edu-courses">
-          {EDUCATION.certifications.map((certification) => (
-            <div key={certification.name} className="edu-course-card">
-              <p className="edu-course-name">{certification.name}</p>
-              <p className="edu-course-issuer">{certification.issuer}</p>
-            </div>
-          ))}
+        <div>
+          <h3 className="edu-certs-title">Certificates</h3>
+          <ul className="edu-certs">
+            {EDUCATION.certifications.map((certification) => (
+              <li key={certification.name} className="edu-cert">
+                <LogoTile name={certification.issuer} logo={certification.logo} initials={certification.initials} />
+                <div>
+                  <h4 className="edu-cert-name">{certification.name}</h4>
+                  <p className="edu-cert-issuer">{certification.issuer}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>
