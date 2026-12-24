@@ -49,25 +49,6 @@ export const ABOUT = {
   ],
 };
 
-export const TECH_STACK = [
-  {
-    category: "AI Systems",
-    skills: ["LLM Applications", "RAG & Embeddings", "Structured Outputs", "Evidence Verification", "Speech AI", "Human-in-the-Loop"],
-  },
-  {
-    category: "Backend",
-    skills: ["NestJS", "Python", "FastAPI", "PostgreSQL", "Prisma", "Redis", "REST APIs"],
-  },
-  {
-    category: "Web & Mobile",
-    skills: ["Next.js", "React", "React Native", "Expo", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    category: "Infrastructure",
-    skills: ["Docker", "Nginx", "GitHub Actions", "Vercel", "Railway"],
-  },
-];
-
 export type DiagramLayer = {
   label: string;
   nodes: string[];

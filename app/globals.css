@@ -503,38 +503,6 @@ body {
 }
 .journey-text { font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
 
-/* ─── Skills ─────────────────────────────────────────────────── */
-.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-
-.skill-card {
-  background: var(--sidebar-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 18px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.skill-card:hover { border-color: var(--black); transform: translateY(-2px); }
-
-.skill-card-cat {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  font-family: var(--font-mono, monospace);
-  margin-bottom: 14px;
-}
-.skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.skill-pill {
-  padding: 4px 10px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  font-size: 11.5px;
-  color: var(--text-2);
-  font-weight: 500;
-}
-
 /* ─── Projects ───────────────────────────────────────────────── */
 .projects-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
 .pcard--featured { grid-column: 1 / -1; }
@@ -890,7 +858,6 @@ body {
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .pcard--wide, .pcard--compact { grid-column: 1 / -1; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-inner  { grid-template-columns: 1fr 260px; }
   .about-top   { gap: 36px; align-items: start; }
   .journey-step { padding-right: 18px; }
@@ -932,12 +899,10 @@ body {
   .edu-grid     { grid-template-columns: 1fr; }
   .projects-grid .pcard { grid-column: 1 / -1; }
   .recognition-grid { grid-template-columns: 1fr; }
-  .skills-grid  { grid-template-columns: 1fr 1fr; }
   .footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px 24px; }
 }
 
 @media (max-width: 480px) {
-  .skills-grid { grid-template-columns: 1fr; }
   .hero-section { padding: 32px 20px 36px; }
   .hero-cta, .hero-cta-secondary { padding: 14px 18px; }
   .hero-feature-thumb { flex-basis: 130px; min-height: 98px; }
