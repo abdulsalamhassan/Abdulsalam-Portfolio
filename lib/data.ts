@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   shareImage: "/og.png",
 
   /** Used for canonical links, the sitemap and structured data. No trailing slash. */
-  siteUrl: "https://abdulsalamh.vercel.app",
+  siteUrl: "https://www.abdulsalam.site",
 };
 
 export const ABOUT = {
@@ -70,6 +70,8 @@ export type Project = {
   description: string;
   status: "Live" | "In Development" | "Completed";
   context: string;
+  /** Page title and description for search results and share previews. */
+  seo: { title: string; description: string };
   /** Short version for the home page. `background` fills the space around the image. */
   card: {
     title: string;
@@ -91,6 +93,11 @@ export const PROJECTS: Project[] = [
   {
     title: "AI Examination Moderation Platform",
     slug: "simad-ai-exam-moderation",
+    seo: {
+      title: "AI Exam Moderation for Universities",
+      description:
+        "An AI platform that helps SIMAD University review exam papers. AI gathers the evidence, code checks it against the source, and people decide.",
+    },
     card: {
       title: "Exam Moderation",
       summary: "AI gathers the evidence, code checks it against the source, and the committee makes every decision.",
@@ -126,6 +133,11 @@ export const PROJECTS: Project[] = [
   {
     title: "MissionCare",
     slug: "missioncare",
+    seo: {
+      title: "MissionCare: Health Program Software",
+      description:
+        "MissionCare plans and runs DirectAid's humanitarian health programs in the field, even offline, in English, Arabic and French. See how it works.",
+    },
     card: {
       title: "MissionCare",
       summary: "Runs humanitarian health programs in the field, even where there is no signal.",
@@ -161,6 +173,11 @@ export const PROJECTS: Project[] = [
   {
     title: "Staff Performance Appraisal",
     slug: "simad-staff-appraisal",
+    seo: {
+      title: "Staff Appraisal System for Universities",
+      description:
+        "A staff appraisal system for 700+ SIMAD University staff on three campuses, linking attendance, evidence of work and reviews on web and mobile.",
+    },
     card: {
       title: "Staff Appraisal",
       summary: "One appraisal system for 700+ staff on three campuses, on web and mobile.",
@@ -196,6 +213,11 @@ export const PROJECTS: Project[] = [
   {
     title: "Dersify",
     slug: "dersify",
+    seo: {
+      title: "Dersify: AI English Learning Platform",
+      description:
+        "Dersify is an English learning platform for universities and language institutes, with lessons, live classes and an AI speaking coach.",
+    },
     card: {
       title: "Dersify",
       summary: "English learning with live classes and an AI speaking coach.",
@@ -232,6 +254,11 @@ export const PROJECTS: Project[] = [
   {
     title: "UniMind",
     slug: "unimind",
+    seo: {
+      title: "UniMind: AI Study Assistant",
+      description:
+        "UniMind turns lecture files into grounded answers, summaries, quizzes and mind maps. Built by a team of three with RAG and FastAPI.",
+    },
     card: {
       title: "UniMind",
       summary: "Turns lecture files into answers, quizzes and mind maps.",

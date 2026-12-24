@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Footer } from "@/components/footer";
+import { JsonLd } from "@/components/json-ld";
 import { STATUS_CLASS } from "@/components/project-card";
 import { PROJECTS, SITE_CONFIG } from "@/lib/data";
+import { projectStructuredData } from "@/lib/structured-data";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -19,15 +21,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = PROJECTS.find((item) => item.slug === slug);
   if (!project) return {};
 
-  const title = `${project.title} | ${SITE_CONFIG.name}`;
-  const { description } = project;
+  const title = `${project.seo.title} | ${SITE_CONFIG.name}`;
+  const { description } = project.seo;
+  const url = `/projects/${slug}`;
+  const image = { url: `/og/${slug}.png`, width: 1200, height: 630, alt: project.card.imageAlt };
 
   return {
     title,
     description,
-    alternates: { canonical: `/projects/${slug}` },
-    openGraph: { title, description, url: `/projects/${slug}`, type: "article", images: [SITE_CONFIG.shareImage] },
-    twitter: { card: "summary_large_image", title, description, images: [SITE_CONFIG.shareImage] },
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -38,6 +42,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   return (
     <div className="case-study">
+      <JsonLd data={projectStructuredData(project)} />
+
       <div className="case-study-topbar">
         <Link href="/#work" className="case-study-back">
           ← Back to Selected Work
