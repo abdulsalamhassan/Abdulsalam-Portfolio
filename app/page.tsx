@@ -5,7 +5,6 @@ import { Experience } from "@/components/experience";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { Recognition } from "@/components/recognition";
 import { Sidebar } from "@/components/sidebar";
 
 export default function Home() {
@@ -17,7 +16,6 @@ export default function Home() {
         <About />
         <FeaturedProjects />
         <Experience />
-        <Recognition />
         <Education />
         <Contact />
         <Footer />
