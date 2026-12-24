@@ -9,10 +9,10 @@ export function About() {
           <h2 className="section-title about-title">{ABOUT.title}</h2>
         </div>
         <div className="about-body">
-          <p>{ABOUT.intro}</p>
           <p>
-            {ABOUT.work} <strong>{ABOUT.workHighlight}</strong>.
+            I&apos;m a <strong>{ABOUT.identity}</strong> {ABOUT.intro}
           </p>
+          <p>{ABOUT.today}</p>
         </div>
       </div>
 
