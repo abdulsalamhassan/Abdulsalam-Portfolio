@@ -10,7 +10,10 @@ export const SITE_CONFIG = {
   location: "Mogadishu, Somalia",
 
   description:
-    "Abdulsalam H. Shiikhow is an AI Product Engineer and CTO in Mogadishu, building AI, backend and operational systems for universities, health programs and businesses.",
+    "Abdulsalam H. Shiikhow is a young AI product engineer and CTO from Somalia, building AI and operational systems for universities, health programs and businesses.",
+  /** Longer summary for structured data and llms.txt. Keep every claim backed by the page. */
+  profile:
+    "Abdulsalam Hassan Shiikhow is a young, self-taught AI product engineer from Somalia. He started Computer Science at SIMAD University in 2024, became a professional full-stack developer in his first year, and was CTO and Managing Director of Techpoint Solutions by September 2026, while still a student. He led the exam moderation and staff appraisal systems used by SIMAD University, the second built for more than 700 staff on three campuses. SIMAD University has featured his story twice, in a video interview in November 2025 and an article in July 2026.",
 
   email: "abdulsalam.shiikhow@gmail.com",
   github: "https://github.com/abdulsalamhassan",
