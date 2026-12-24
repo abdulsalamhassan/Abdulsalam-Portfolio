@@ -9,6 +9,7 @@ ul, ol { list-style: none; }
 /* ─── Design Tokens ──────────────────────────────────────────── */
 :root {
   --sidebar-w: 248px;
+  --mobile-nav-h: 60px;
 
   --bg:           #ffffff;
   --sidebar-bg:   #f8f7f3;
@@ -191,6 +192,70 @@ body {
   font-family: var(--font-mono, monospace);
   letter-spacing: 0.02em;
 }
+
+/* ─── Mobile Navigation (shown at 900px and below) ───────────── */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto 0;
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 150;
+}
+.mobile-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--mobile-nav-h);
+  padding: 0 12px 0 20px;
+}
+.mobile-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.mobile-nav-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mobile-nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--red-ring);
+  object-fit: cover;
+  object-position: top;
+  flex-shrink: 0;
+}
+.mobile-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.mobile-nav-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--mobile-nav-h));
+  overflow-y: auto;
+  padding: 8px 20px 16px;
+  border-top: 1px solid var(--border);
+}
+.mobile-nav-panel[hidden] { display: none; }
+.mobile-nav-link {
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.mobile-nav-link.is-active { color: var(--text); font-weight: 700; }
 
 /* ─── Section Base ───────────────────────────────────────────── */
 .section {
@@ -826,8 +891,10 @@ body {
 
 @media (max-width: 900px) {
   :root { --sidebar-w: 0px; --section-pad-x: 28px; --section-pad-y: 60px; }
+  html { scroll-padding-top: var(--mobile-nav-h); }
   .sidebar { display: none; }
-  .main-content { margin-left: 0; }
+  .mobile-nav { display: block; }
+  .main-content { margin-left: 0; padding-top: var(--mobile-nav-h); }
   .hero-inner   { grid-template-columns: 1fr; }
   .hero-right   { display: none; }
   .hero-name    { font-size: clamp(32px, 9vw, 48px); max-width: 100%; }
