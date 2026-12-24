@@ -424,8 +424,8 @@ body {
   border-right: 1px solid var(--border);
 }
 .hero-feature-crest { width: auto; height: 76%; max-height: 112px; }
-.hero-feature-thumb--video { background: var(--navy); border-color: var(--navy); }
-.hero-feature-photo { object-fit: cover; object-position: 50% 18%; }
+.hero-feature-thumb--video { background: var(--navy); border-right: 0; }
+.hero-feature-photo { object-fit: cover; object-position: 40% 50%; }
 .hero-feature-play {
   position: absolute;
   left: 10px;
