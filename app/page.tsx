@@ -7,7 +7,6 @@ import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Recognition } from "@/components/recognition";
 import { Sidebar } from "@/components/sidebar";
-import { TechStack } from "@/components/tech-stack";
 
 export default function Home() {
   return (
@@ -16,7 +15,6 @@ export default function Home() {
       <main className="main-content">
         <Hero />
         <About />
-        <TechStack />
         <FeaturedProjects />
         <Experience />
         <Recognition />

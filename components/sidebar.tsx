@@ -10,7 +10,6 @@ import { SITE_CONFIG } from "@/lib/data";
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "stack", label: "AI & Engineering" },
   { id: "work", label: "Selected Work" },
   { id: "experience", label: "Experience" },
   { id: "recognition", label: "Recognition" },
