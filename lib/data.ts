@@ -6,7 +6,6 @@ export const SITE_CONFIG = {
   roleSubline: "AI · Backend · Institutional Systems",
   tagline:
     "I design and build AI and operational systems for universities, health programs and businesses in Somalia.",
-  availability: "Open to select projects and collaborations",
   location: "Mogadishu, Somalia",
 
   description:
@@ -292,7 +291,8 @@ export const PROJECTS: Project[] = [
 
 export const PROJECTS_NOTE = {
   value: "35+",
-  text: "projects delivered or in progress across education, healthcare, construction and business.",
+  text: "projects delivered or in progress",
+  fields: ["Education", "Healthcare", "Construction", "Business"],
 };
 
 export type Logo = {

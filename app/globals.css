@@ -337,29 +337,8 @@ body {
   color: var(--text-2);
   line-height: 1.65;
   max-width: 480px;
-  margin-bottom: 12px;
+  margin-bottom: 28px;
   font-weight: 400;
-}
-
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #15803d;
-  margin-bottom: 24px;
-}
-.hero-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  animation: blink 2.4s ease-in-out infinite;
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
 }
 
 .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -520,8 +499,21 @@ body {
 /* ─── Projects ───────────────────────────────────────────────── */
 /* Two large cards, then three smaller ones */
 .projects-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 28px; }
-.projects-note { margin-top: 36px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); max-width: 620px; text-wrap: pretty; }
-.projects-note strong { color: var(--text); }
+.projects-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.projects-note-total { display: flex; align-items: center; gap: 16px; font-size: 15.5px; line-height: 1.4; color: var(--text-2); }
+.projects-note-total strong { font-family: var(--font-heading, "Space Grotesk", ui-sans-serif, system-ui, sans-serif); font-size: 44px; font-weight: 700; line-height: 1; color: var(--text); }
+.projects-note-total span { max-width: 18ch; text-wrap: balance; }
+.projects-note-fields { display: flex; flex-wrap: wrap; list-style: none; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.projects-note-fields li + li { margin-left: 24px; padding-left: 24px; border-left: 1px solid var(--border-dark); }
 
 /* The title link covers the whole card */
 .pcard { position: relative; grid-column: span 2; }
@@ -851,6 +843,9 @@ body {
   .experience-body { grid-template-columns: 1fr; padding-bottom: 28px; }
   .experience-role { font-size: 18px; }
   .projects-grid { row-gap: 32px; }
+  .projects-note { margin-top: 36px; }
+  .projects-note-fields { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 32px; }
+  .projects-note-fields li + li { margin-left: 0; padding-left: 0; border-left: 0; }
   .projects-grid .pcard { grid-column: 1 / -1; }
   .pcard:first-child .pcard-image { aspect-ratio: 2 / 1; }
   .pcard:nth-child(-n + 2) .pcard-title { font-size: 21px; }
