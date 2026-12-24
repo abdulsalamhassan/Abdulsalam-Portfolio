@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LogoTile } from "@/components/logo-tile";
 import { Section } from "@/components/section";
 import { EXPERIENCE, PROJECTS } from "@/lib/data";
 
@@ -13,15 +13,7 @@ export function Experience() {
           return (
             <li key={`${entry.company}-${entry.role}`} className="experience-item">
               <div className="experience-rail">
-                {entry.logo ? (
-                  <span className={`experience-logo ${entry.logo.fill ? "is-fill" : ""}`}>
-                    <Image src={entry.logo.src} alt={`${entry.company} logo`} width={56} height={56} />
-                  </span>
-                ) : (
-                  <span className="experience-logo is-initials" aria-hidden="true">
-                    {entry.initials}
-                  </span>
-                )}
+                <LogoTile name={entry.company} logo={entry.logo} initials={entry.initials} />
               </div>
               <div className="experience-body">
                 <div>
