@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   identity: "AI Product Engineer building production LLM, RAG, backend, and enterprise systems.",
 
   description:
-    "Portfolio of Abdulsalam Hassan Shiikhow, an AI Software Engineer and AI Product Engineer building production-oriented LLM applications, RAG systems, backend platforms, and institutional software.",
+    "Portfolio of Abdulsalam Hassan Shiikhow, an AI Product Engineer building production-oriented LLM applications, RAG systems, backend platforms, and institutional software.",
 
   email: "abdulsalam.shiikhow@gmail.com",
   github: "https://github.com/abdulsalamhassan",

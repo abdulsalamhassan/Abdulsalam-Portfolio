@@ -26,9 +26,10 @@ const mono = localFont({
 });
 
 const siteUrl = SITE_CONFIG.siteUrl;
+const PAGE_TITLE = `${SITE_CONFIG.name} | ${SITE_CONFIG.roleShort}`;
 
 export const metadata: Metadata = {
-  title: "Abdulsalam Hassan Shiikhow | AI Software Engineer",
+  title: PAGE_TITLE,
   description: SITE_CONFIG.description,
   metadataBase: new URL(siteUrl),
   keywords: [
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_CONFIG.name, url: siteUrl }],
   creator: SITE_CONFIG.name,
   openGraph: {
-    title: "Abdulsalam Hassan Shiikhow | AI Software Engineer",
+    title: PAGE_TITLE,
     description: SITE_CONFIG.description,
     url: siteUrl,
     siteName: `${SITE_CONFIG.name} Portfolio`,
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdulsalam Hassan Shiikhow | AI Software Engineer",
+    title: PAGE_TITLE,
     description: SITE_CONFIG.description,
     images: ["/profile.jpg"],
   },

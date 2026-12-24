@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { MobileNav } from "@/components/mobile-nav";
 import { SITE_CONFIG } from "@/lib/data";
 
 const NAV_ITEMS = [
@@ -55,6 +56,8 @@ export function Sidebar() {
       <div className="scroll-strip" aria-hidden="true">
         <div className="scroll-strip-fill" style={{ height: `${progress}%` }} />
       </div>
+
+      <MobileNav items={NAV_ITEMS} active={active} />
 
       <aside className="sidebar">
         <div className="sb-profile">
