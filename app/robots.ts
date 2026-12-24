@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { SITE_CONFIG } from "@/lib/data";
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: "*",
             allow: "/",
         },
-        sitemap: "https://abdulsalamh.vercel.app/sitemap.xml",
+        sitemap: `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/sitemap.xml`,
     };
 }

@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { PROJECTS } from "@/lib/data";
+import { PROJECTS, SITE_CONFIG } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const siteUrl = "https://abdulsalamh.vercel.app";
+    const siteUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
     const lastModified = new Date();
 
     return [
