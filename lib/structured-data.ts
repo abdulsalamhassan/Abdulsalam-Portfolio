@@ -1,4 +1,4 @@
-import { EDUCATION, EXPERIENCE, RECOGNITION, SITE_CONFIG } from "@/lib/data";
+import { EDUCATION, EXPERIENCE, RECOGNITION, SITE_CONFIG, type Project } from "@/lib/data";
 
 const { siteUrl } = SITE_CONFIG;
 
@@ -73,3 +73,32 @@ export const HOME_STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [website, profilePage, person],
 };
+
+export function projectStructuredData(project: Project) {
+  const url = `${siteUrl}/projects/${project.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#project`,
+        url,
+        name: project.title,
+        description: project.seo.description,
+        image: `${siteUrl}/og/${project.slug}.png`,
+        keywords: project.tags,
+        inLanguage: "en",
+        isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_CONFIG.name, url: siteUrl },
+        contributor: { "@type": "Person", "@id": PERSON_ID, name: SITE_CONFIG.name, url: siteUrl },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_CONFIG.name, item: siteUrl },
+          { "@type": "ListItem", position: 2, name: project.card.title, item: url },
+        ],
+      },
+    ],
+  };
+}

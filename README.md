@@ -2,7 +2,7 @@
 
 Personal portfolio with selected work, project case studies, experience and education.
 
-Live site: https://abdulsalamh.vercel.app
+Live site: https://www.abdulsalam.site
 
 ## Tech stack
 
