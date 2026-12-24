@@ -291,7 +291,8 @@ export const PROJECTS: Project[] = [
 
 export const PROJECTS_NOTE = {
   value: "35+",
-  text: "projects delivered or in progress across education, healthcare, construction and business.",
+  text: "projects delivered or in progress",
+  fields: ["Education", "Healthcare", "Construction", "Business"],
 };
 
 export type Logo = {

@@ -10,9 +10,16 @@ export function FeaturedProjects() {
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
-      <p className="projects-note">
-        <strong>{PROJECTS_NOTE.value}</strong> {PROJECTS_NOTE.text}
-      </p>
+      <div className="projects-note">
+        <p className="projects-note-total">
+          <strong>{PROJECTS_NOTE.value}</strong> <span>{PROJECTS_NOTE.text}</span>
+        </p>
+        <ul className="projects-note-fields" aria-label="Fields">
+          {PROJECTS_NOTE.fields.map((field) => (
+            <li key={field}>{field}</li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
