@@ -327,25 +327,22 @@ export type RecognitionEntry = {
   label: string;
   cta: string;
   kind: "video" | "article";
-  /** Path under /public. Without one, the card shows a plain panel. */
-  thumbnail?: string;
 };
 
 export const RECOGNITION: RecognitionEntry[] = [
   {
     title: "From First-Year Student to Full-Stack Developer",
     href: "https://www.facebook.com/reel/842931364840192",
-    label: "SIMAD University interview",
+    label: "Video interview, November 2025",
     cta: "Watch the interview",
     kind: "video",
   },
   {
     title: "From Self-Taught Developer to AI Product Engineer",
     href: "https://simad.edu.so/posts/simad-university-abdulsalam-hassan-success-story",
-    label: "SIMAD University article, July 2026",
+    label: "Article, July 2026",
     cta: "Read the article",
     kind: "article",
-    thumbnail: "/simad-article.jpg",
   },
 ];
 
