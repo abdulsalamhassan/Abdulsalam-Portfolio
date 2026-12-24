@@ -3,7 +3,7 @@ import { TECH_STACK } from "@/lib/data";
 
 export function TechStack() {
   return (
-    <Section id="stack" eyebrow="AI & Engineering" title="Engineering stack for production AI systems.">
+    <Section id="stack" eyebrow="AI & Engineering" title="The tools behind the work.">
       <div className="skills-grid">
         {TECH_STACK.map((group) => (
           <article key={group.category} className="skill-card">

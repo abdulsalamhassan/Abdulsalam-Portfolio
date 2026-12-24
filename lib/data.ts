@@ -1,272 +1,291 @@
 export const SITE_CONFIG = {
   name: "Abdulsalam Hassan Shiikhow",
-  role: "AI Product Engineer | LLM, RAG & Backend Systems",
-  roleShort: "AI Product Engineer",
-  roleSubline: "LLM · RAG · Backend Systems",
-  heroLabel: "AI PRODUCT ENGINEER",
-  tagline: "I build reliable AI and backend systems for universities, healthcare, and enterprise operations.",
+  role: "AI Product Engineer & CTO",
+  roleSubline: "AI · Backend · Institutional Systems",
+  tagline:
+    "I design and build AI and operational systems for universities, health programs and businesses in Somalia.",
+  availability: "Open to select projects and collaborations",
   location: "Mogadishu, Somalia",
 
-  identity: "AI Product Engineer building production LLM, RAG, backend, and enterprise systems.",
-
   description:
-    "Portfolio of Abdulsalam Hassan Shiikhow, an AI Product Engineer building production-oriented LLM applications, RAG systems, backend platforms, and institutional software.",
+    "Abdulsalam Hassan Shiikhow is an AI Product Engineer and CTO in Mogadishu, building AI, backend and operational systems for universities, health programs and businesses.",
 
   email: "abdulsalam.shiikhow@gmail.com",
   github: "https://github.com/abdulsalamhassan",
   linkedin: "https://www.linkedin.com/in/abdulsalamhassan11/",
 
   profileImage: "/profile.jpg",
-
-  universityStory: "https://simad.edu.so/posts/simad-university-abdulsalam-hassan-success-story",
-  interviewVideo: "https://www.facebook.com/reel/842931364840192",
+  shareImage: "/og.png",
 
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdulsalamh.vercel.app/",
 };
 
 export const PROFILE_FACTS = {
-  focus: "LLM applications, RAG & backend systems",
-  base: "Mogadishu, Somalia",
-  current: "AI Product Engineer — SIMAD AI Institute",
+  focus: "AI products, backend architecture & institutional software",
+  base: SITE_CONFIG.location,
+  current: ["CTO & Managing Director, Techpoint Solutions", "AI Product Engineer, SIMAD AI Institute"],
 };
 
 export const HERO_METRICS = [
-  { value: "8,000+", label: "Patient records", note: "Production healthcare" },
-  { value: "700+", label: "University staff", note: "Workforce platform" },
-  { value: "~1,100", label: "Exam contexts", note: "AI moderation" },
+  { value: "35+", label: "Projects", note: "Education, health & business" },
+  { value: "700+", label: "University staff", note: "On one appraisal platform" },
+  { value: "3", label: "Campuses", note: "Automatic attendance" },
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I am an AI Product Engineer and Software Engineer focused on building production-oriented AI applications, backend systems, and enterprise platforms. My work spans LLM applications, Retrieval-Augmented Generation (RAG), document intelligence, structured AI workflows, and reliable backend architecture.",
+  "I build software for places where mistakes matter: exam moderation, health campaigns, staff appraisal. My work covers the full path, from understanding how an institution operates to architecture, AI, backend, web and mobile.",
 
-  "At SIMAD AI Institute, I architect and build institutional AI products, including an AI-assisted examination moderation platform and UniMind, a RAG-based learning system. Beyond AI, I have independently engineered production systems including a healthcare platform managing 8,000+ patient records and a workforce platform designed for 700+ university staff.",
+  "At SIMAD AI Institute I build AI products for higher education. At Techpoint Solutions, as CTO and Managing Director, I lead the technology behind business systems for companies in Somalia. For DirectAid Somalia, I work on MissionCare, a platform for running health programs in the field.",
 
-  "I am currently pursuing a Bachelor of Computer Science at SIMAD University while continuing to build production software, lead engineering work, and deepen my expertise in AI systems, backend architecture, and reliable intelligent applications.",
+  "I treat AI output as something to check, not something to trust. In the systems I design, code verifies what the model says and people make the decisions that matter. I am also in my third year of a Bachelor of Computer Science at SIMAD University.",
 ];
-
-export const HERO_BADGES = ["Python", "FastAPI", "OpenAI", "RAG", "PGVector", "NestJS", "PostgreSQL", "TypeScript", "Docker"];
 
 export const TECH_STACK = [
   {
     category: "AI Systems",
-    skills: ["Retrieval-Augmented Generation", "LLM Applications", "Embeddings", "Structured Outputs", "Human-in-the-Loop AI"],
+    skills: ["LLM Applications", "RAG & Embeddings", "Structured Outputs", "Evidence Verification", "Speech AI", "Human-in-the-Loop"],
   },
   {
     category: "Backend",
-    skills: ["Python", "FastAPI", "NestJS", "PostgreSQL", "Prisma", "REST APIs"],
+    skills: ["NestJS", "Python", "FastAPI", "PostgreSQL", "Prisma", "Redis", "REST APIs"],
   },
   {
-    category: "Product",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    category: "Web & Mobile",
+    skills: ["Next.js", "React", "React Native", "Expo", "TypeScript", "Tailwind CSS"],
   },
   {
     category: "Infrastructure",
-    skills: ["Docker", "Railway", "Vercel", "Nginx", "GitHub Actions"],
+    skills: ["Docker", "Nginx", "GitHub Actions", "Vercel", "Railway"],
   },
 ];
 
-export type ProjectProofType =
-  | "Architecture"
-  | "Data Flow"
-  | "Tradeoff"
-  | "Constraint"
-  | "Failure Handling"
-  | "Scale";
-
-export type ProjectLink = {
+export type DiagramLayer = {
   label: string;
-  href: string;
-};
-
-export type ProjectMetric = {
-  value: string;
-  label: string;
+  nodes: string[];
+  /** The layer that carries the main design decision. */
+  highlight?: boolean;
 };
 
 export type Project = {
   title: string;
   slug: string;
   description: string;
-  status: "Production" | "Pilot" | "In Development" | "Prototype" | "Completed";
-  featured?: boolean;
-  eyebrow?: string;
-  metric?: ProjectMetric;
+  status: "Live" | "In Development" | "Completed";
+  context: string;
+  /** Card width on the home page. Defaults to half a row. */
+  size?: "featured" | "wide" | "compact";
   tags: string[];
-  links: ProjectLink[];
-  bullets: string[];
-  proof: ProjectProofType[];
-  architecture: string[];
-  flow: string;
+  highlights: string[];
+  problem: string;
+  role: string;
+  decisions: string[];
+  diagram: DiagramLayer[];
   tradeoff: string;
 };
 
 export const PROJECTS: Project[] = [
   {
-    title: "SIMAD AI Examination Moderation Platform",
+    title: "AI Examination Moderation Platform",
     slug: "simad-ai-exam-moderation",
+    context: "SIMAD University",
     description:
-      "AI-assisted academic quality assurance platform that evaluates examination documents against formal moderation criteria while preserving deterministic evidence verification and human committee authority.",
-    status: "Pilot",
-    featured: true,
-    eyebrow: "FLAGSHIP AI SYSTEM",
-    metric: { value: "~1,100", label: "Course/exam contexts" },
-    tags: ["OpenAI", "LLM", "Document AI", "NestJS", "Next.js", "PostgreSQL", "Human-in-the-Loop"],
-    links: [],
-    bullets: [
-      "Architected and independently developed the system end-to-end for SIMAD University's examination moderation workflow.",
-      "Designed structured AI evaluation using examination documents, course context, formal moderation criteria, and schema-validated LLM outputs.",
-      "Implemented deterministic verification of AI-proposed evidence, provenance tracking, prompt-injection warnings, reliability classification, and fail-closed behavior.",
-      "Preserved human committee authority by separating AI-generated evidence from final PASS / REVISE / REJECT decisions.",
-      "Designed the platform for approximately 1,100 course and examination contexts across university faculties.",
+      "Helps SIMAD University's exam moderation committee review exam papers. AI gathers the evidence, code checks it against the source, and the committee makes every decision.",
+    status: "Live",
+    size: "featured",
+    tags: ["LLM", "Document AI", "NestJS", "Next.js", "PostgreSQL"],
+    highlights: [
+      "Every quote the AI cites is matched against the original document before a reviewer sees it.",
+      "Findings without verified evidence are downgraded automatically, never shown as fact.",
     ],
-    proof: ["Architecture", "Data Flow", "Failure Handling", "Scale", "Constraint"],
-    architecture: [
-      "Exam Documents",
-      "Extraction",
-      "Course Context",
-      "OpenAI",
-      "Structured Evidence",
-      "Verification Layer",
-      "Committee Review",
+    problem:
+      "Reviewing exam papers for quality takes careful reading against many criteria. AI can speed that up, but a model that invents a quote or quietly makes an academic decision would be worse than no AI at all.",
+    role: "Led architecture and development, from the moderation workflow to the AI evidence pipeline and the committee's workspace.",
+    decisions: [
+      "Treat model output as untrusted. Backend code, not the model, decides how reliable a finding is.",
+      "Require a source for every claim. A finding without a verified quote is marked as insufficient evidence.",
+      "Treat uploaded documents as data, never as instructions, and flag text that tries to steer the model.",
+      "Keep people accountable. Reviewers confirm or override each finding and write their own rationale.",
+      "Give each role its own workspace, with access limited to the papers it is responsible for.",
     ],
-    flow:
-      "Exam documents and academic context are assembled for LLM evaluation, converted into structured evidence, deterministically verified against source material, then presented to committee members for final academic judgment.",
+    diagram: [
+      { label: "Input", nodes: ["Exam paper", "Marking scheme", "Course context"] },
+      { label: "AI", nodes: ["Criteria-based review", "Structured evidence"] },
+      { label: "Verification", nodes: ["Quote matching", "Reliability rules", "Audit trail"], highlight: true },
+      { label: "People", nodes: ["Committee review", "Final decision"] },
+    ],
     tradeoff:
-      "The system deliberately treats model output as untrusted evidence rather than allowing the LLM to make academic decisions directly.",
+      "The platform is stricter than it needs to be for a demo: it would rather say \"not enough evidence\" than give a confident answer it cannot support. That costs some convenience, but reviewers never have to guess where a finding came from.",
   },
   {
-    title: "UniMind — AI Learning & RAG Platform",
-    slug: "unimind",
+    title: "MissionCare",
+    slug: "missioncare",
+    context: "DirectAid Somalia",
     description:
-      "RAG-based learning platform that transforms lecture documents into grounded Q&A, summaries, quizzes, mind maps, and personalized learning resources.",
-    status: "Completed",
-    tags: ["RAG", "FastAPI", "OpenAI", "Gemini", "PGVector", "Embeddings", "NestJS", "PostgreSQL"],
-    links: [],
-    bullets: [
-      "Co-developed a three-person AI learning platform combining NestJS application services with a dedicated FastAPI AI microservice.",
-      "Implemented token-aware document chunking targeting roughly 400–500 tokens with overlap for more precise retrieval.",
-      "Used OpenAI text-embedding-3-small embeddings with semantic vector retrieval for grounded learning workflows.",
-      "Designed structured RAG responses containing answers, confidence levels, and evidence references.",
-      "Supported OpenAI and Gemini providers across AI workflows including RAG, summaries, quizzes, and learning-content generation.",
+      "Plans and runs humanitarian health programs in the field, from registration to follow-up. Live in Somalia and built for multi-country rollout.",
+    status: "Live",
+    tags: ["NestJS", "Next.js", "PostgreSQL", "Offline", "Multi-tenant"],
+    highlights: [
+      "Five health programs on one platform, in English, Arabic and French.",
+      "Field teams can register people without a signal; records sync once they reconnect.",
     ],
-    proof: ["Architecture", "Data Flow", "Tradeoff", "Scale"],
-    architecture: [
-      "Lecture PDF",
-      "Document Processing",
-      "Token Chunking",
-      "Embeddings",
-      "PGVector",
-      "Semantic Retrieval",
-      "LLM",
+    problem:
+      "Health teams work across regions where the connection comes and goes, in more than one language, on programs with very different steps. Paper and separate tools make it hard to see what is happening, or to expand to another country.",
+    role: "Software Engineer on contract, leading the move from a single-country application to a multi-country platform.",
+    decisions: [
+      "Separate each country's data in the application and again in the database, so one missed check cannot expose another country's records.",
+      "Limit offline work to new registrations. They cannot conflict with anyone else's changes, so syncing stays simple and safe.",
+      "Encrypt waiting registrations on the device and erase them when the user signs out.",
+      "Model every program as campaigns and regional missions, so eye care, immunization and surgery share one structure.",
+      "Give cross-country offices totals and indicators by default, not personal records.",
     ],
-    flow:
-      "Lecture content is extracted, chunked and embedded, retrieved semantically from the vector store, then passed as evidence to the selected LLM for structured grounded generation.",
-    tradeoff: "Separated the AI workload into FastAPI rather than coupling generation logic directly to the NestJS application layer.",
+    diagram: [
+      { label: "Field", nodes: ["Installable web app", "Encrypted offline queue"] },
+      { label: "Service", nodes: ["NestJS API", "Roles & permissions"] },
+      { label: "Country wall", nodes: ["Per-country access", "Database row security"], highlight: true },
+      { label: "Oversight", nodes: ["Country dashboards", "Cross-country indicators"] },
+    ],
+    tradeoff:
+      "Countries share one database with strict separation instead of each having its own. It is simpler to run and update, and the design leaves room to move a country out if its data must stay local.",
   },
   {
-    title: "DAS Health — Healthcare Management Platform",
-    slug: "das-health",
+    title: "Staff Performance Appraisal",
+    slug: "simad-staff-appraisal",
+    context: "SIMAD University",
     description:
-      "Production healthcare information system supporting patient registration, screening, surgery workflows, follow-ups, and operational healthcare management for DirectAid Somalia.",
-    status: "Production",
-    metric: { value: "8,000+", label: "Patient records" },
-    tags: ["Healthcare", "Next.js", "PostgreSQL", "Production", "Full-Stack"],
-    links: [],
-    bullets: [
-      "Independently engineered the platform end-to-end.",
-      "Currently manages 8,000+ patient records in active healthcare operations.",
-      "Designed operational workflows spanning patient registration, screening, surgery/treatment processes, follow-ups, and reporting.",
-      "Built the system around persistent patient histories and operational traceability rather than isolated transactional forms.",
+      "One appraisal system for 700+ SIMAD University staff across three campuses, linking attendance, evidence of work and formal reviews on web and mobile.",
+    status: "Live",
+    tags: ["NestJS", "Next.js", "React Native", "PostgreSQL", "Geofencing"],
+    highlights: [
+      "Attendance is recorded automatically when staff arrive on or leave campus.",
+      "Reviews draw on recorded evidence and a framework that matches each person's role.",
     ],
-    proof: ["Architecture", "Scale", "Constraint"],
-    architecture: ["Healthcare Staff", "Application", "Backend Services", "Patient Records", "Operational Workflows", "Database"],
-    flow:
-      "Healthcare teams manage patients through registration, screening, treatment and follow-up workflows while maintaining a persistent longitudinal record.",
-    tradeoff: "Prioritized operational reliability and longitudinal patient records over feature-heavy UI complexity.",
+    problem:
+      "Paper sign-in sheets and manual HR steps give no reliable picture of attendance or contribution. Lecturers, administrators and support staff also cannot be judged fairly against the same form.",
+    role: "Led architecture and development across the backend, web dashboard and mobile app.",
+    decisions: [
+      "Use campus geofencing in the mobile app, so attendance needs no daily action from staff.",
+      "Give each role its own appraisal framework rather than one form for everyone.",
+      "Let reviews read evidence from a single ledger that they cannot change.",
+      "Lock final scores when an appraisal closes, so later edits cannot rewrite the result.",
+      "Separate duties: supervisors decide and HR audits, and nobody approves their own case.",
+    ],
+    diagram: [
+      { label: "Staff", nodes: ["Mobile app", "Campus geofence", "Work evidence"] },
+      { label: "Evidence ledger", nodes: ["Attendance", "Verified achievements"], highlight: true },
+      { label: "Appraisal", nodes: ["Role-based framework", "Supervisor review", "Locked score"] },
+      { label: "Oversight", nodes: ["HR audit", "Leadership dashboard"] },
+    ],
+    tradeoff:
+      "Staff do daily tasks on the phone and managers do detailed work on the web. Two clients cost more to maintain, but each stays simple for the people who use it.",
   },
   {
-    title: "SIMAD Workforce Management Platform",
-    slug: "simad-workforce",
-    description:
-      "Institutional workforce platform designed for 700+ university staff across attendance, multi-campus operations, performance management, approvals, and reporting.",
-    status: "Pilot",
-    metric: { value: "700+", label: "University staff" },
-    tags: ["NestJS", "Next.js", "PostgreSQL", "React Native", "Workforce", "Enterprise"],
-    links: [],
-    bullets: [
-      "Independently architected and engineered the platform end-to-end.",
-      "Designed for 700+ SIMAD University staff across multiple campuses.",
-      "Built attendance workflows around geofencing, check-in/check-out, campus movement, approvals, and administrative reporting.",
-      "Extended the platform into evidence-based staff performance and institutional workforce workflows.",
-    ],
-    proof: ["Architecture", "Scale", "Constraint"],
-    architecture: ["Staff Mobile App", "API", "Geofence / Attendance", "Workforce Services", "Management Web", "PostgreSQL"],
-    flow:
-      "Staff interact through the mobile application while workforce events flow into the backend and management portal for approvals, oversight, and reporting.",
-    tradeoff: "Separated staff interaction from management workflows to keep mobile usage simple while preserving stronger administrative controls.",
-  },
-  {
-    title: "Dersify — AI-Native Personalized Learning",
+    title: "Dersify",
     slug: "dersify",
+    context: "Education technology",
     description:
-      "AI-native education product designed around persistent learner modeling, diagnostic learning paths, retrieval practice, spaced repetition, and adaptive AI feedback.",
+      "An English learning platform for universities and language institutes. It connects lessons, live classes and AI speaking practice, and shows progress skill by skill.",
     status: "In Development",
-    tags: ["AI", "Personalized Learning", "NestJS", "Next.js", "PostgreSQL", "PGVector", "Anthropic", "OpenAI"],
-    links: [],
-    bullets: [
-      "Designed the product around a persistent learner model rather than one-off AI tutoring interactions.",
-      "Combined diagnostic learning maps, retrieval practice, spaced repetition, and error-driven adaptation into the product architecture.",
-      "Designed a NestJS / Next.js / PostgreSQL architecture with AI provider abstraction, queues, vector search, and asynchronous learning workflows.",
-      "Structured the platform for long-term learner state and adaptive learning rather than stateless prompt-response sessions.",
+    size: "wide",
+    tags: ["LLM", "Speech AI", "NestJS", "Next.js", "PostgreSQL"],
+    highlights: [
+      "Students hold spoken conversations with an AI coach that corrects, explains and carries on.",
+      "AI drafts the lessons, and nothing reaches students until a different person approves it.",
+      "Instructors run live classes, coursework and the gradebook in the same place.",
     ],
-    proof: ["Architecture", "Tradeoff", "Scale"],
-    architecture: ["Learner", "Diagnostic Model", "Learning Map", "AI Engine", "Learner State", "Spaced Repetition", "Adaptive Feedback"],
-    flow: "Learner performance updates a persistent learner model, which drives future content selection, retrieval practice, scheduling, and AI feedback.",
-    tradeoff: "Chose persistent learner modeling over generic chatbot tutoring because personalization requires longitudinal state.",
+    problem:
+      "Language programs often split teaching across a textbook, a classroom and unrelated apps. Teachers cannot see what students practised, and students get one overall grade instead of knowing which skill to work on.",
+    role: "Leading product design, architecture and development.",
+    decisions: [
+      "Track reading, writing, listening and speaking separately, never as one flat score.",
+      "Send all AI work through one gateway, with fallback models, usage records and spending alerts.",
+      "Never let the person who generated a lesson approve it.",
+      "Keep AI speaking practice ungraded, so students can make mistakes freely.",
+      "Compute level progression from released marks, then have staff confirm it.",
+      "Support many institutions, each with its own branding, calendar and grading rules.",
+    ],
+    diagram: [
+      { label: "Learning", nodes: ["Lessons", "Live class", "Speaking practice"] },
+      { label: "AI gateway", nodes: ["Model routing", "Fallbacks", "Cost control"] },
+      { label: "Human approval", nodes: ["Content review", "Instructor marks"], highlight: true },
+      { label: "Institution", nodes: ["Gradebook", "Progression", "Email & WhatsApp"] },
+    ],
+    tradeoff:
+      "Requiring human approval makes publishing slower than fully automatic generation. In exchange, institutions can stand behind every lesson their students see.",
+  },
+  {
+    title: "UniMind",
+    slug: "unimind",
+    context: "AI learning",
+    description: "Turns lecture documents into grounded answers, summaries, quizzes and mind maps.",
+    status: "Completed",
+    size: "compact",
+    tags: ["RAG", "FastAPI", "PGVector"],
+    highlights: [],
+    problem:
+      "Students have long lecture files and little help studying from them. A general chatbot can answer their questions, but not always from what their lecturer actually taught.",
+    role: "Co-developed in a team of three.",
+    decisions: [
+      "Split documents into overlapping chunks of about 400 to 500 tokens for more precise retrieval.",
+      "Return answers with a confidence level and references to the source material.",
+      "Support more than one AI provider across answers, summaries and quizzes.",
+    ],
+    diagram: [
+      { label: "Documents", nodes: ["Lecture PDF", "Text chunks"] },
+      { label: "Retrieval", nodes: ["Embeddings", "PGVector", "Semantic search"], highlight: true },
+      { label: "Generation", nodes: ["Grounded answers", "Summaries", "Quizzes & mind maps"] },
+    ],
+    tradeoff:
+      "AI work runs in its own FastAPI service rather than inside the NestJS application. It adds a service to operate, and lets the two parts change independently.",
   },
 ];
+
+export const PROJECTS_NOTE = {
+  value: "35+",
+  text: "projects delivered or in progress across education, healthcare, construction and business. These five show the work best.",
+};
 
 export type ExperienceEntry = {
   role: string;
   company: string;
-  period?: string;
-  location?: string;
+  period: string;
   bullets: string[];
 };
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    role: "AI Product Engineer",
-    company: "SIMAD AI Institute",
-    period: "May 2026 — Present",
-    location: "Mogadishu, Somalia",
+    role: "CTO & Managing Director",
+    company: "Techpoint Solutions",
+    period: "Sep 2026 — Present",
     bullets: [
-      "Architect and develop institutional AI products from problem discovery and system design through implementation and stakeholder delivery.",
-      "Independently developed SIMAD's AI-assisted Examination Moderation Platform, combining document intelligence, structured LLM evaluation, deterministic evidence verification, and human committee review.",
-      "Co-developed UniMind, a RAG-based learning platform using FastAPI, embeddings, semantic retrieval, PGVector, OpenAI, and Gemini.",
-      "Independently engineered a workforce platform designed for 700+ university staff across attendance, performance, approvals, and reporting.",
+      "Lead the company's technology direction, architecture and delivery.",
+      "Oversee business systems for clients in sectors such as construction, engineering and retail.",
+      "Led the build of the internal platform that manages clients, projects, renewals and service monitoring.",
     ],
   },
   {
-    role: "Lead Engineer",
-    company: "ACCO Ltd",
-    period: "June 2026 — Present",
-    location: "Mogadishu, Somalia",
+    role: "Software Engineer (Contract)",
+    company: "DirectAid Somalia",
+    period: "May 2026 — Present",
     bullets: [
-      "Lead engineering team developing an enterprise construction ERP.",
-      "Own architecture and key technical decisions across NestJS, Next.js, PostgreSQL, Prisma, RBAC, workflows, and auditability.",
-      "Translate construction operations into software workflows spanning contracts, BOQ, procurement, inventory, progress certification, IPC, and finance.",
+      "Build MissionCare, the platform for planning and running health programs in Somalia.",
+      "Lead its move to a multi-country design with offline registration and three languages.",
+    ],
+  },
+  {
+    role: "AI Product Engineer",
+    company: "SIMAD AI Institute",
+    period: "May 2026 — Present",
+    bullets: [
+      "Led the AI examination moderation platform used by the university's moderation committee.",
+      "Led the staff appraisal platform for 700+ staff across three campuses.",
+      "Co-developed UniMind, a learning assistant grounded in lecture material.",
     ],
   },
   {
     role: "Full Stack Developer",
-    company: "DevLink",
-    period: "November 2025 — August 2026",
-    location: "Remote",
-    bullets: [
-      "Contributed to full-stack web application development across frontend, backend, APIs, and data integration.",
-      "Worked in a remote engineering environment using modern JavaScript and TypeScript technologies.",
-    ],
+    company: "DevLink (Remote)",
+    period: "Nov 2025 — Aug 2026",
+    bullets: ["Built web application features across frontend, backend and APIs."],
   },
 ];
 
@@ -304,5 +323,8 @@ export const EDUCATION = {
   expected: "2028",
   gpa: "3.67 / 4.00",
   level: "Year 3",
-  certifications: ["AI Engineering Specialization", "Full-Stack Development Specialization — Coursera"],
+  certifications: [
+    { name: "Certified AI Program Manager (CAIPM)", issuer: "EC-Council" },
+    { name: "Full-Stack Development Specialization", issuer: "Coursera" },
+  ],
 };

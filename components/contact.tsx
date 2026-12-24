@@ -4,9 +4,9 @@ import { SITE_CONFIG } from "@/lib/data";
 
 export function Contact() {
   return (
-    <Section id="contact" eyebrow="Contact" title="Interested in building reliable AI systems?">
+    <Section id="contact" eyebrow="Contact" title="Have a system that needs to work?">
       <p className="contact-sub">
-        Open to AI engineering, backend engineering, product development, and technically ambitious collaborations.
+        I take on a small number of projects and collaborations in AI, backend and institutional software. Tell me what you are trying to fix.
       </p>
 
       <div className="contact-btns">
