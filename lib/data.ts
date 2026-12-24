@@ -39,7 +39,7 @@ export const ABOUT = {
     },
     {
       date: "May 2026",
-      title: "Into AI products",
+      title: "AI Engineer",
       text: "Joined SIMAD AI Institute as AI Product Engineer, and DirectAid Somalia as a contract engineer.",
     },
     {
