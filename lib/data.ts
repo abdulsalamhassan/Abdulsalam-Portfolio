@@ -18,6 +18,7 @@ export const SITE_CONFIG = {
   email: "abdulsalam.shiikhow@gmail.com",
   github: "https://github.com/abdulsalamhassan",
   linkedin: "https://www.linkedin.com/in/abdulsalamhassan11/",
+  facebook: "https://www.facebook.com/abdulsalam.shiikhow",
 
   profileImage: "/profile.jpg",
   shareImage: "/og.png",

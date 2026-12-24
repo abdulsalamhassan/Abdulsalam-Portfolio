@@ -37,7 +37,7 @@ ${list([
 
 ## Links
 
-${list([`[Website](${siteUrl})`, `[GitHub](${SITE_CONFIG.github})`, `[LinkedIn](${SITE_CONFIG.linkedin})`])}
+${list([`[Website](${siteUrl})`, `[GitHub](${SITE_CONFIG.github})`, `[LinkedIn](${SITE_CONFIG.linkedin})`, `[Facebook](${SITE_CONFIG.facebook})`])}
 `;
 
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

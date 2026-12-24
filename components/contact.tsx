@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Facebook, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 
 export function Contact() {
@@ -21,6 +21,10 @@ export function Contact() {
           <a href={SITE_CONFIG.github} target="_blank" rel="noopener noreferrer" className="contact-btn">
             <Github size={18} aria-hidden="true" />
             GitHub
+          </a>
+          <a href={SITE_CONFIG.facebook} target="_blank" rel="noopener noreferrer" className="contact-btn">
+            <Facebook size={18} aria-hidden="true" />
+            Facebook
           </a>
         </div>
 
