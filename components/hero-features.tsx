@@ -11,7 +11,7 @@ export function HeroFeatures() {
             <span className={`hero-feature-thumb hero-feature-thumb--${entry.kind}`}>
               {entry.kind === "video" ? (
                 <>
-                  <Image src="/simad-interview.jpg" alt="" fill sizes="208px" className="hero-feature-photo" />
+                  <Image src="/simad-interview-cover.jpg" alt="" fill sizes="208px" className="hero-feature-photo" />
                   <span className="hero-feature-play" aria-hidden="true">
                     <svg width="14" height="16" viewBox="0 0 14 16">
                       <path d="M1.5 1 L13 8 L1.5 15 Z" fill="currentColor" />
