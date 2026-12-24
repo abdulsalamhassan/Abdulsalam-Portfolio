@@ -314,41 +314,30 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
+/** University features, shown in the hero. */
 export type RecognitionEntry = {
   title: string;
-  source: string;
-  description: string;
-  ctaLabel: string;
   href: string;
-  /** Short label shown on the hero card. */
-  heroLabel: string;
-  heroCta: string;
+  label: string;
+  cta: string;
   kind: "video" | "article";
-  /** Path under /public. Without one, the hero card shows a plain panel. */
+  /** Path under /public. Without one, the card shows a plain panel. */
   thumbnail?: string;
 };
 
 export const RECOGNITION: RecognitionEntry[] = [
   {
     title: "From First-Year Student to Full-Stack Developer",
-    source: "SIMAD University × SIMAD NextGen",
-    description:
-      "Featured by SIMAD University after progressing into professional Full-Stack Development while still in my first year of Computer Science. The university highlighted the journey as an example of disciplined self-learning, persistence, and making full use of university opportunities.",
-    ctaLabel: "Watch University Interview",
     href: "https://www.facebook.com/reel/842931364840192",
-    heroLabel: "SIMAD University interview",
-    heroCta: "Watch the interview",
+    label: "SIMAD University interview",
+    cta: "Watch the interview",
     kind: "video",
   },
   {
     title: "From Self-Taught Developer to AI Product Engineer",
-    source: "SIMAD University",
-    description:
-      "Featured again by SIMAD University during my second year after progressing from Full-Stack Development into AI Product Engineering and applying software and AI skills to real institutional systems.",
-    ctaLabel: "Read Success Story",
     href: "https://simad.edu.so/posts/simad-university-abdulsalam-hassan-success-story",
-    heroLabel: "SIMAD University article, July 2026",
-    heroCta: "Read the article",
+    label: "SIMAD University article, July 2026",
+    cta: "Read the article",
     kind: "article",
     thumbnail: "/simad-article.jpg",
   },

@@ -21,10 +21,10 @@ export function HeroFeatures() {
               )}
             </span>
             <span className="hero-feature-body">
-              <span className="hero-feature-label">{entry.heroLabel}</span>
+              <span className="hero-feature-label">{entry.label}</span>
               <span className="hero-feature-title">{entry.title.replace("Full-Stack", "Full\u2011Stack")}</span>
               <span className="hero-feature-cta">
-                {entry.heroCta} <span aria-hidden="true">↗</span>
+                {entry.cta} <span aria-hidden="true">↗</span>
               </span>
             </span>
           </a>
