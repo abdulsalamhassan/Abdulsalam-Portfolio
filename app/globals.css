@@ -519,14 +519,15 @@ body {
 
 /* ─── Projects ───────────────────────────────────────────────── */
 /* Two large cards, then three smaller ones */
-.projects-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 28px; }
-.projects-note { margin-top: 44px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); max-width: 620px; text-wrap: pretty; }
+.projects-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 28px; }
+.projects-note { margin-top: 36px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); max-width: 620px; text-wrap: pretty; }
 .projects-note strong { color: var(--text); }
 
 /* The title link covers the whole card */
 .pcard { position: relative; grid-column: span 2; }
 .pcard:nth-child(-n + 2) { grid-column: span 3; }
-.pcard-image { position: relative; aspect-ratio: 5 / 3; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.pcard-image { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.pcard:nth-child(-n + 2) .pcard-image { aspect-ratio: 9 / 4; }
 .pcard-image img { object-fit: contain; transition: transform 0.35s ease; }
 .pcard:hover .pcard-image img { transform: scale(1.03); }
 .pcard-meta {
@@ -787,7 +788,8 @@ body {
   /* One wide card, then two rows of two */
   .projects-grid .pcard { grid-column: span 3; }
   .projects-grid .pcard:first-child { grid-column: 1 / -1; }
-  .pcard:first-child .pcard-image { aspect-ratio: 2 / 1; }
+  .pcard:nth-child(2) .pcard-image { aspect-ratio: 2 / 1; }
+  .pcard:first-child .pcard-image { aspect-ratio: 5 / 2; }
   .hero-inner  { grid-template-columns: 1fr 260px; }
   .about-top   { gap: 36px; align-items: start; }
   .journey-step { padding-right: 18px; }
@@ -846,9 +848,9 @@ body {
   .edu-cert-name { font-size: 16.5px; }
   .experience-body { grid-template-columns: 1fr; padding-bottom: 28px; }
   .experience-role { font-size: 18px; }
-  .projects-grid { row-gap: 36px; }
+  .projects-grid { row-gap: 32px; }
   .projects-grid .pcard { grid-column: 1 / -1; }
-  .pcard:first-child .pcard-image { aspect-ratio: 5 / 3; }
+  .pcard:first-child .pcard-image { aspect-ratio: 2 / 1; }
   .pcard:nth-child(-n + 2) .pcard-title { font-size: 21px; }
 }
 
