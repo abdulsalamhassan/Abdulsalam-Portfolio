@@ -20,19 +20,34 @@ export const SITE_CONFIG = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdulsalamh.vercel.app/",
 };
 
-export const PROFILE_FACTS = {
-  focus: "AI products, backend architecture & institutional software",
-  base: SITE_CONFIG.location,
-  current: ["CTO & Managing Director, Techpoint Solutions", "AI Product Engineer, SIMAD AI Institute"],
+export const ABOUT = {
+  title: "Self-taught developer to CTO, while still at university.",
+  intro:
+    "I build software for places where mistakes matter: exam moderation, health programs and staff appraisal. My work covers the full path, from understanding how an institution operates to architecture, AI, backend, web and mobile.",
+  principle: "code verifies what the model says and people make the decisions that matter",
+  journey: [
+    {
+      date: "2024",
+      title: "Started Computer Science",
+      text: "At SIMAD University, where I taught myself full-stack development alongside my courses.",
+    },
+    {
+      date: "Nov 2025",
+      title: "Full-stack developer",
+      text: "Building web applications at DevLink, working remotely.",
+    },
+    {
+      date: "May 2026",
+      title: "Into AI products",
+      text: "Joined SIMAD AI Institute as AI Product Engineer, and DirectAid Somalia as a contract engineer.",
+    },
+    {
+      date: "Sep 2026",
+      title: "Leading a company",
+      text: "CTO & Managing Director at Techpoint Solutions.",
+    },
+  ],
 };
-
-export const ABOUT_PARAGRAPHS = [
-  "I build software for places where mistakes matter: exam moderation, health campaigns, staff appraisal. My work covers the full path, from understanding how an institution operates to architecture, AI, backend, web and mobile.",
-
-  "At SIMAD AI Institute I build AI products for higher education. At Techpoint Solutions, as CTO and Managing Director, I lead the technology behind business systems for companies in Somalia. For DirectAid Somalia, I work on MissionCare, a platform for running health programs in the field.",
-
-  "I treat AI output as something to check, not something to trust. In the systems I design, code verifies what the model says and people make the decisions that matter. I am also in my third year of a Bachelor of Computer Science at SIMAD University.",
-];
 
 export const TECH_STACK = [
   {
