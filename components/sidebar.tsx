@@ -64,7 +64,7 @@ export function Sidebar() {
           <div className="sb-avatar">
             <Image src={SITE_CONFIG.profileImage} alt={SITE_CONFIG.name} width={72} height={72} priority />
           </div>
-          <p className="sb-role">{SITE_CONFIG.roleShort}</p>
+          <p className="sb-role">{SITE_CONFIG.role}</p>
           <p className="sb-name">{SITE_CONFIG.name}</p>
           <p className="sb-subline">{SITE_CONFIG.roleSubline}</p>
         </div>

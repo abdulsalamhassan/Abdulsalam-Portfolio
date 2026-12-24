@@ -26,7 +26,7 @@ const mono = localFont({
 });
 
 const siteUrl = SITE_CONFIG.siteUrl;
-const PAGE_TITLE = `${SITE_CONFIG.name} | ${SITE_CONFIG.roleShort}`;
+const PAGE_TITLE = `${SITE_CONFIG.name} | ${SITE_CONFIG.role}`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -34,7 +34,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   keywords: [
     "Abdulsalam Hassan Shiikhow",
-    "AI Software Engineer",
+    "CTO",
+    "Techpoint Solutions",
     "AI Product Engineer",
     "LLM Engineer",
     "RAG Systems",
@@ -55,13 +56,13 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.name} Portfolio`,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/profile.jpg", width: 800, height: 800, alt: `${SITE_CONFIG.name} profile image` }],
+    images: [{ url: SITE_CONFIG.shareImage, width: 1200, height: 630, alt: PAGE_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: SITE_CONFIG.description,
-    images: ["/profile.jpg"],
+    images: [SITE_CONFIG.shareImage],
   },
   robots: { index: true, follow: true },
 };

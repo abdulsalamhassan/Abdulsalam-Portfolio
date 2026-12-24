@@ -9,7 +9,7 @@ const META = [
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="Education" title="Formal foundations, sharpened by applied building.">
+    <Section id="education" eyebrow="Education" title="Studying and certified.">
       <div className="edu-grid">
         <div className="edu-main-card">
           <h3 className="edu-degree">{EDUCATION.degree}</h3>
@@ -28,8 +28,9 @@ export function Education() {
 
         <div className="edu-courses">
           {EDUCATION.certifications.map((certification) => (
-            <div key={certification} className="edu-course-card">
-              {certification}
+            <div key={certification.name} className="edu-course-card">
+              <p className="edu-course-name">{certification.name}</p>
+              <p className="edu-course-issuer">{certification.issuer}</p>
             </div>
           ))}
         </div>

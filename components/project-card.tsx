@@ -6,65 +6,49 @@ interface ProjectCardProps {
   project: Project;
 }
 
-export const STATUS_BADGE: Record<Project["status"], { label: string; className: string }> = {
-  Production: { label: "Production", className: "badge-live" },
-  Pilot: { label: "Pilot", className: "badge-pilot" },
-  "In Development": { label: "In Development", className: "badge-dev" },
-  Prototype: { label: "Prototype", className: "badge-proto" },
-  Completed: { label: "Completed", className: "badge-completed" },
+export const STATUS_CLASS: Record<Project["status"], string> = {
+  Live: "badge-live",
+  "In Development": "badge-dev",
+  Completed: "badge-completed",
 };
 
-const LANDING_TAG_LIMIT = 4;
-const LANDING_BULLET_LIMIT = 2;
-
 export function ProjectCard({ project }: ProjectCardProps) {
-  const badge = STATUS_BADGE[project.status];
+  const variant = project.size === "featured" ? "pcard--featured" : `pcard--regular pcard--${project.size ?? "half"}`;
 
   return (
-    <article className={`pcard ${project.featured ? "pcard--featured" : "pcard--regular"}`}>
+    <article className={`pcard ${variant}`}>
       <div className="pcard-top">
-        <p className="pcard-eyebrow">{project.eyebrow ?? "PROJECT"}</p>
-        <span className={`pcard-badge ${badge.className}`}>{badge.label}</span>
+        <p className="pcard-eyebrow">{project.context}</p>
+        <span className={`pcard-badge ${STATUS_CLASS[project.status]}`}>{project.status}</span>
       </div>
 
       <h3 className="pcard-title">{project.title}</h3>
       <p className="pcard-desc">{project.description}</p>
 
-      {project.metric ? (
-        <div className="pcard-metric">
-          <span className="pcard-metric-value">{project.metric.value}</span>
-          <span className="pcard-metric-label">{project.metric.label}</span>
+      {project.highlights.length > 0 ? (
+        <div className="pcard-bullets">
+          {project.highlights.map((highlight) => (
+            <div key={highlight} className="pcard-bullet">
+              <span className="pcard-bullet-dot" />
+              <span>{highlight}</span>
+            </div>
+          ))}
         </div>
       ) : null}
 
       <div className="pcard-tags">
-        {project.tags.slice(0, LANDING_TAG_LIMIT).map((tag) => (
+        {project.tags.map((tag) => (
           <span key={tag} className="pcard-tag">
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="pcard-bullets">
-        {project.bullets.slice(0, LANDING_BULLET_LIMIT).map((bullet) => (
-          <div key={bullet} className="pcard-bullet">
-            <span className="pcard-bullet-dot" />
-            <span>{bullet}</span>
-          </div>
-        ))}
-      </div>
-
       <div className="pcard-links">
-        <Link href={`/projects/${project.slug}`} className="pcard-link pcard-link-primary">
+        <Link href={`/projects/${project.slug}`} className="pcard-link" aria-label={`View case study: ${project.title}`}>
           View case study
-          <ArrowUpRight size={14} />
+          <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
-        {project.links.map((link) => (
-          <Link key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="pcard-link">
-            {link.label}
-            <ArrowUpRight size={14} />
-          </Link>
-        ))}
       </div>
     </article>
   );
