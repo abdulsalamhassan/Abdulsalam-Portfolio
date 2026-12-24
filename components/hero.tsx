@@ -12,11 +12,6 @@ export function Hero() {
           <h1 className="hero-name">{SITE_CONFIG.name.replace(" H.", "\u00a0H.")}</h1>
           <p className="hero-tagline">{SITE_CONFIG.tagline}</p>
 
-          <div className="hero-status">
-            <span className="hero-status-dot" aria-hidden="true" />
-            {SITE_CONFIG.availability}
-          </div>
-
           <div className="hero-actions">
             <Link href="#work" className="hero-cta">
               View Selected Work

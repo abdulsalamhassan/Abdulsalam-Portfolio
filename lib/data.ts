@@ -6,7 +6,6 @@ export const SITE_CONFIG = {
   roleSubline: "AI · Backend · Institutional Systems",
   tagline:
     "I design and build AI and operational systems for universities, health programs and businesses in Somalia.",
-  availability: "Open to select projects and collaborations",
   location: "Mogadishu, Somalia",
 
   description:
