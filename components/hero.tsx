@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HERO_METRICS, SITE_CONFIG } from "@/lib/data";
+import { HeroFeatures } from "@/components/hero-features";
+import { SITE_CONFIG } from "@/lib/data";
 
 export function Hero() {
   return (
@@ -8,7 +9,7 @@ export function Hero() {
       <div className="hero-inner">
         <div className="hero-left">
           <p className="hero-eyebrow">{SITE_CONFIG.role}</p>
-          <h1 className="hero-name">{SITE_CONFIG.name}</h1>
+          <h1 className="hero-name">{SITE_CONFIG.name.replace(" H.", "\u00a0H.")}</h1>
           <p className="hero-tagline">{SITE_CONFIG.tagline}</p>
 
           <div className="hero-status">
@@ -27,18 +28,6 @@ export function Hero() {
               Get in Touch
             </Link>
           </div>
-
-          <div className="hero-rule" />
-
-          <div className="hero-metrics">
-            {HERO_METRICS.map((metric) => (
-              <div key={metric.label} className="hero-metric">
-                <span className="hero-metric-value">{metric.value}</span>
-                <span className="hero-metric-label">{metric.label}</span>
-                <span className="hero-metric-note">{metric.note}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="hero-right">
@@ -47,6 +36,8 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <HeroFeatures />
     </section>
   );
 }

@@ -5,6 +5,7 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: SITE_CONFIG.name,
+    alternateName: "Abdulsalam Hassan Shiikhow",
     url: SITE_CONFIG.siteUrl,
     jobTitle: SITE_CONFIG.role,
     description: SITE_CONFIG.description,

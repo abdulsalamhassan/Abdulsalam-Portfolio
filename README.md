@@ -1,4 +1,4 @@
-# Abdulsalam Hassan Shiikhow: Portfolio
+# Abdulsalam H. Shiikhow: Portfolio
 
 Personal portfolio with selected work, project case studies, experience and recognition.
 

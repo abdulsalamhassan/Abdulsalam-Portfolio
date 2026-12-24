@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   metadataBase: new URL(siteUrl),
   keywords: [
+    "Abdulsalam H. Shiikhow",
     "Abdulsalam Hassan Shiikhow",
     "CTO",
     "Techpoint Solutions",

@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: "Abdulsalam Hassan Shiikhow",
+  name: "Abdulsalam H. Shiikhow",
   role: "AI Product Engineer & CTO",
   roleSubline: "AI · Backend · Institutional Systems",
   tagline:
@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   location: "Mogadishu, Somalia",
 
   description:
-    "Abdulsalam Hassan Shiikhow is an AI Product Engineer and CTO in Mogadishu, building AI, backend and operational systems for universities, health programs and businesses.",
+    "Abdulsalam H. Shiikhow is an AI Product Engineer and CTO in Mogadishu, building AI, backend and operational systems for universities, health programs and businesses.",
 
   email: "abdulsalam.shiikhow@gmail.com",
   github: "https://github.com/abdulsalamhassan",
@@ -25,12 +25,6 @@ export const PROFILE_FACTS = {
   base: SITE_CONFIG.location,
   current: ["CTO & Managing Director, Techpoint Solutions", "AI Product Engineer, SIMAD AI Institute"],
 };
-
-export const HERO_METRICS = [
-  { value: "35+", label: "Projects", note: "Education, health & business" },
-  { value: "700+", label: "University staff", note: "On one appraisal platform" },
-  { value: "3", label: "Campuses", note: "Automatic attendance" },
-];
 
 export const ABOUT_PARAGRAPHS = [
   "I build software for places where mistakes matter: exam moderation, health campaigns, staff appraisal. My work covers the full path, from understanding how an institution operates to architecture, AI, backend, web and mobile.",
@@ -295,6 +289,12 @@ export type RecognitionEntry = {
   description: string;
   ctaLabel: string;
   href: string;
+  /** Short label shown on the hero card. */
+  heroLabel: string;
+  heroCta: string;
+  kind: "video" | "article";
+  /** Path under /public. Without one, the hero card shows a plain panel. */
+  thumbnail?: string;
 };
 
 export const RECOGNITION: RecognitionEntry[] = [
@@ -305,6 +305,9 @@ export const RECOGNITION: RecognitionEntry[] = [
       "Featured by SIMAD University after progressing into professional Full-Stack Development while still in my first year of Computer Science. The university highlighted the journey as an example of disciplined self-learning, persistence, and making full use of university opportunities.",
     ctaLabel: "Watch University Interview",
     href: "https://www.facebook.com/reel/842931364840192",
+    heroLabel: "SIMAD University interview",
+    heroCta: "Watch the interview",
+    kind: "video",
   },
   {
     title: "From Self-Taught Developer to AI Product Engineer",
@@ -313,6 +316,10 @@ export const RECOGNITION: RecognitionEntry[] = [
       "Featured again by SIMAD University during my second year after progressing from Full-Stack Development into AI Product Engineering and applying software and AI skills to real institutional systems.",
     ctaLabel: "Read Success Story",
     href: "https://simad.edu.so/posts/simad-university-abdulsalam-hassan-success-story",
+    heroLabel: "SIMAD University article, July 2026",
+    heroCta: "Read the article",
+    kind: "article",
+    thumbnail: "/simad-article.jpg",
   },
 ];
 
