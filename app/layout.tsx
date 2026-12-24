@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { JsonLd } from "@/components/json-ld";
 import { SITE_CONFIG } from "@/lib/data";
 
 const heading = localFont({
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${heading.variable} ${body.variable} ${mono.variable}`}>
         {children}
-        <JsonLd />
       </body>
     </html>
   );

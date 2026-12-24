@@ -1,5 +1,7 @@
 export const SITE_CONFIG = {
   name: "Abdulsalam H. Shiikhow",
+  /** Other names used in the press and online, for search engines. */
+  alternateNames: ["Abdulsalam Hassan Shiikhow", "Abdulsalam Hassan"],
   role: "AI Product Engineer & CTO",
   roleSubline: "AI · Backend · Institutional Systems",
   tagline:
@@ -17,7 +19,8 @@ export const SITE_CONFIG = {
   profileImage: "/profile.jpg",
   shareImage: "/og.png",
 
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdulsalamh.vercel.app/",
+  /** Used for canonical links, the sitemap and structured data. No trailing slash. */
+  siteUrl: "https://abdulsalamh.vercel.app",
 };
 
 export const ABOUT = {
@@ -270,6 +273,7 @@ export type Logo = {
 export type ExperienceEntry = {
   role: string;
   company: string;
+  url?: string;
   /** Contract, remote and similar, shown after the company name. */
   note?: string;
   period: string;
@@ -285,6 +289,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     role: "CTO & Managing Director",
     company: "Techpoint Solutions",
+    url: "https://techpoint.so",
     period: "Sep 2026 – Present",
     summary:
       "Leading technology direction, architecture and delivery for business clients in construction, engineering and retail.",
@@ -326,6 +331,8 @@ export type RecognitionEntry = {
   href: string;
   label: string;
   cta: string;
+  /** ISO date, for structured data. */
+  published: string;
   kind: "video" | "article";
 };
 
@@ -335,6 +342,7 @@ export const RECOGNITION: RecognitionEntry[] = [
     href: "https://www.facebook.com/reel/842931364840192",
     label: "Video interview, November 2025",
     cta: "Watch the interview",
+    published: "2025-11-03",
     kind: "video",
   },
   {
@@ -342,6 +350,7 @@ export const RECOGNITION: RecognitionEntry[] = [
     href: "https://simad.edu.so/posts/simad-university-abdulsalam-hassan-success-story",
     label: "Article, July 2026",
     cta: "Read the article",
+    published: "2026-07",
     kind: "article",
   },
 ];
