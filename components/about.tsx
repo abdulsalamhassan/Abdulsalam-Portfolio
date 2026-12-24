@@ -11,7 +11,7 @@ export function About() {
         <div className="about-body">
           <p>{ABOUT.intro}</p>
           <p>
-            In the systems I design, <strong>{ABOUT.principle}</strong>.
+            {ABOUT.work} <strong>{ABOUT.workHighlight}</strong>.
           </p>
         </div>
       </div>
