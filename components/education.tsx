@@ -31,14 +31,10 @@ export function Education() {
           <ul className="edu-certs">
             {EDUCATION.certifications.map((certification) => (
               <li key={certification.name} className="edu-cert">
-                <LogoTile
-                  name={certification.issuer ?? certification.name}
-                  logo={certification.logo}
-                  initials={certification.initials}
-                />
+                <LogoTile name={certification.issuer} logo={certification.logo} initials={certification.initials} />
                 <div>
                   <h4 className="edu-cert-name">{certification.name}</h4>
-                  {certification.issuer ? <p className="edu-cert-issuer">{certification.issuer}</p> : null}
+                  <p className="edu-cert-issuer">{certification.issuer}</p>
                 </div>
               </li>
             ))}

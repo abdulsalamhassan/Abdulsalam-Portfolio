@@ -351,7 +351,7 @@ export const RECOGNITION: RecognitionEntry[] = [
 
 type Certification = {
   name: string;
-  issuer?: string;
+  issuer: string;
   logo?: Logo;
   initials: string;
 };
@@ -363,7 +363,12 @@ const CERTIFICATIONS: Certification[] = [
     logo: { src: "/logos/ec-council.png", fit: "wide" },
     initials: "EC",
   },
-  { name: "AI Engineering Specialization", initials: "AI" },
+  {
+    name: "AI Engineering Specialization",
+    issuer: "Coursera",
+    logo: { src: "/logos/coursera.svg" },
+    initials: "C",
+  },
   {
     name: "Full-Stack Development Specialization",
     issuer: "Coursera",
