@@ -34,4 +34,4 @@ Adding an entry to `PROJECTS` also creates its case study page at `/projects/<sl
 
 ## Configuration
 
-`NEXT_PUBLIC_SITE_URL` (optional) overrides the site URL used in page metadata, the sitemap and robots.txt.
+`SITE_CONFIG.siteUrl` in `lib/data.ts` is the public address of the site. Canonical links, share previews, the sitemap, robots.txt and structured data all use it, so change it there when the domain changes.

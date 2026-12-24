@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: "*",
             allow: "/",
         },
-        sitemap: `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/sitemap.xml`,
+        sitemap: `${SITE_CONFIG.siteUrl}/sitemap.xml`,
     };
 }

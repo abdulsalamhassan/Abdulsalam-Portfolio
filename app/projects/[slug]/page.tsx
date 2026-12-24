@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: { title, description, url: `/projects/${slug}`, type: "article", images: [SITE_CONFIG.shareImage] },
     twitter: { card: "summary_large_image", title, description, images: [SITE_CONFIG.shareImage] },
   };
