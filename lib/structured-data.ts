@@ -15,7 +15,7 @@ const person = {
   image: `${siteUrl}${SITE_CONFIG.profileImage}`,
   jobTitle: SITE_CONFIG.role,
   description: SITE_CONFIG.profile,
-  sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin],
+  sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin, SITE_CONFIG.facebook],
   worksFor: EXPERIENCE.filter((entry) => entry.period.endsWith("Present")).map((entry) => ({
     "@type": "Organization",
     name: entry.company,
