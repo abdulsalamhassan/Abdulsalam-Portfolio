@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
 };
 
 export const ABOUT = {
-  title: "Self-taught, and still learning.",
+  title: "From self-taught developer to CTO.",
   identity: "self-taught engineer",
   intro:
     "who learned to code from online courses, documentation and a lot of practice, while studying Computer Science in Mogadishu.",
