@@ -264,45 +264,53 @@ export const PROJECTS_NOTE = {
 export type ExperienceEntry = {
   role: string;
   company: string;
+  /** Contract, remote and similar, shown after the company name. */
+  note?: string;
   period: string;
-  bullets: string[];
+  summary: string;
+  /** Slugs from PROJECTS, shown as links. */
+  projects?: string[];
+  /** Initials are shown until a logo is added to `public/logos/`. */
+  logo?: { src: string; fill?: boolean };
+  initials: string;
 };
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     role: "CTO & Managing Director",
     company: "Techpoint Solutions",
-    period: "Sep 2026 — Present",
-    bullets: [
-      "Lead the company's technology direction, architecture and delivery.",
-      "Oversee business systems for clients in sectors such as construction, engineering and retail.",
-      "Led the build of the internal platform that manages clients, projects, renewals and service monitoring.",
-    ],
-  },
-  {
-    role: "Software Engineer (Contract)",
-    company: "DirectAid Somalia",
-    period: "May 2026 — Present",
-    bullets: [
-      "Build MissionCare, the platform for planning and running health programs in Somalia.",
-      "Lead its move to a multi-country design with offline registration and three languages.",
-    ],
+    period: "Sep 2026 – Present",
+    summary:
+      "Leading technology direction, architecture and delivery for business clients in construction, engineering and retail.",
+    logo: { src: "/logos/techpoint.svg", fill: true },
+    initials: "TP",
   },
   {
     role: "AI Product Engineer",
     company: "SIMAD AI Institute",
-    period: "May 2026 — Present",
-    bullets: [
-      "Led the AI examination moderation platform used by the university's moderation committee.",
-      "Led the staff appraisal platform for 700+ staff across three campuses.",
-      "Co-developed UniMind, a learning assistant grounded in lecture material.",
-    ],
+    period: "May 2026 – Present",
+    summary: "Led the exam moderation and staff appraisal systems used by SIMAD University.",
+    projects: ["simad-ai-exam-moderation", "simad-staff-appraisal"],
+    logo: { src: "/logos/simad.png" },
+    initials: "SU",
   },
   {
-    role: "Full Stack Developer",
-    company: "DevLink (Remote)",
-    period: "Nov 2025 — Aug 2026",
-    bullets: ["Built web application features across frontend, backend and APIs."],
+    role: "Software Engineer",
+    company: "DirectAid Somalia",
+    note: "Contract",
+    period: "May 2026 – Present",
+    summary: "Building MissionCare, the platform for planning and running health programs.",
+    projects: ["missioncare"],
+    logo: { src: "/logos/directaid.png" },
+    initials: "DA",
+  },
+  {
+    role: "Full-Stack Developer",
+    company: "DevLink",
+    note: "Remote",
+    period: "Nov 2025 – Aug 2026",
+    summary: "Built web application features across frontend, backend and APIs.",
+    initials: "DL",
   },
 ];
 
