@@ -21,11 +21,12 @@ export const SITE_CONFIG = {
 };
 
 export const ABOUT = {
-  title: "Self-taught developer to CTO, while still at university.",
+  title: "From self-taught developer to CTO.",
+  identity: "self-taught engineer",
   intro:
-    "I learned to code from online courses, open-source projects and documentation. I'm still studying Computer Science in Mogadishu.",
-  work: "SIMAD University uses two systems I led. One helps a committee review exam papers. The other handles appraisals for more than 700 staff on three campuses. For DirectAid Somalia, I build software that lets health teams",
-  workHighlight: "register people without a signal",
+    "who learned to code from online courses, documentation and a lot of practice, while studying Computer Science in Mogadishu.",
+  today:
+    "What I learned on my own became my work. Today I lead a technology company as CTO, build AI products at SIMAD AI Institute, and I'm still a student.",
   journey: [
     {
       date: "2024",
@@ -39,7 +40,7 @@ export const ABOUT = {
     },
     {
       date: "May 2026",
-      title: "Into AI products",
+      title: "AI Engineer",
       text: "Joined SIMAD AI Institute as AI Product Engineer, and DirectAid Somalia as a contract engineer.",
     },
     {
